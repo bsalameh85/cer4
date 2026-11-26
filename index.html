@@ -256,7 +256,8 @@
             <div id="tabSettings" class="tab-content" style="display:none;">
                 <div class="card" style="padding:36px;">
                     <h2 style="font-size:22px;font-weight:800;margin-bottom:28px;display:flex;align-items:center;gap:10px;"><i class="fa-solid fa-gear" style="color:#6366F1;"></i> الإعدادات</h2>
-                    <div class="form-group"><label>رابط Google Apps Script <span class="req">*</span></label><input type="url" class="input-field" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr"><p style="color:var(--muted);font-size:12px;margin-top:6px;">يجب أن ينتهي بـ /exec</p></div>
+                    <div class="form-group"><label>رابط Google Apps Script <span class="req">*</span></label><input type="url" class="input-field" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr"><p style="color:var(--muted);font-size:12px;margin-top:6px;">يجب أن ينتهي بـ /exec (رابط النشر Web App وليس رابط المكتبة Library)</p></div>
+                    <div class="form-group"><label>مجلد Google Drive</label><a class="btn-outline" id="driveFolderLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;"><i class="fa-brands fa-google-drive" style="margin-left:6px;"></i> فتح مجلد الشهادات</a><p style="color:var(--muted);font-size:12px;margin-top:6px;">المجلد وملف Google Sheet يُحدَّدان داخل ملف Code.gs في السكربت.</p></div>
                     <div class="form-group"><label>كلمة مرور المدير الجديدة</label><input type="password" class="input-field" id="newAdminPass" placeholder="اترك فارغًا لعدم التغيير"></div>
                     <div style="display:flex;gap:12px;flex-wrap:wrap;">
                         <button class="btn-primary" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk" style="margin-left:6px;"></i> حفظ</button>
@@ -372,11 +373,17 @@
 
     <script>
     var APP_CONFIG = {
+        /* ضع هنا رابط النشر (Web App) الذي ينتهي بـ /exec بعد نشر السكربت */
+        DEFAULT_SCRIPT_URL: '',
+        SCRIPT_ID: '1QUXPcjLuVtpB8d9aHkBgue3pYjP8RNAiCjeiEui1ygNLwXbNTxTqVF7-',
+        DRIVE_FOLDER_ID: '1abllryPMXzoMz21kR2lX5mOIe6Eaa_Wq',
         SCRIPT_URL: localStorage.getItem('scriptUrl') || '',
         ADMIN_USER: 'admin',
         ADMIN_PASS: localStorage.getItem('adminPass') || 'admin123',
         CHUNK_SIZE: 500 * 1024
     };
+
+    if (!APP_CONFIG.SCRIPT_URL && APP_CONFIG.DEFAULT_SCRIPT_URL) APP_CONFIG.SCRIPT_URL = APP_CONFIG.DEFAULT_SCRIPT_URL;
 
     var appState = { courses: [], certificates: [], selectedFile: null, excelData: [], bulkFiles: [], bulkMatches: [], bulkUploading: false };
 
@@ -393,6 +400,7 @@
         }
         initParticles(); setTodayDate(); setupDragDrop(); setupBulkDragDrop(); updateAllConnectionUI();
         if (APP_CONFIG.SCRIPT_URL) document.getElementById('scriptUrlInput').value = APP_CONFIG.SCRIPT_URL;
+        document.getElementById('driveFolderLink').href = 'https://drive.google.com/drive/folders/' + APP_CONFIG.DRIVE_FOLDER_ID;
         document.getElementById('traineeIdInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') searchCertificate(); });
         document.getElementById('adminPassword').addEventListener('keydown', function(e) { if (e.key === 'Enter') loginAdmin(); });
         document.getElementById('inlineCourseName').addEventListener('keydown', function(e) { if (e.key === 'Enter') addCourseInline(); });
@@ -683,7 +691,7 @@
     function serverGet(p) { var u = cleanUrl(APP_CONFIG.SCRIPT_URL) + '?' + p; return new Promise(function(res, rej) { var x = new XMLHttpRequest(); x.open('GET', u, true); x.onload = function() { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('فشل')); } }; x.onerror = function() { rej(new Error('فشل')); }; x.send(); }); }
 
     /* === الإعدادات === */
-    function saveSettings() { var url = document.getElementById('scriptUrlInput').value.trim(), pass = document.getElementById('newAdminPass').value; if (url) { APP_CONFIG.SCRIPT_URL = cleanUrl(url); localStorage.setItem('scriptUrl', APP_CONFIG.SCRIPT_URL); } if (pass) { APP_CONFIG.ADMIN_PASS = pass; localStorage.setItem('adminPass', pass); document.getElementById('newAdminPass').value = ''; } updateAllConnectionUI(); showToast('تم حفظ الإعدادات', 'success'); if (isOnline()) { showLoading('جاري تحديث البيانات...'); loadFromServer().then(hideLoading).catch(hideLoading); } }
+    function saveSettings() { var url = document.getElementById('scriptUrlInput').value.trim(), pass = document.getElementById('newAdminPass').value; if (url && url.indexOf('/macros/library/') > -1) { showToast('هذا رابط مكتبة وليس رابط نشر. انشر السكربت كتطبيق ويب وانسخ الرابط المنتهي بـ /exec', 'error'); return; } if (url) { APP_CONFIG.SCRIPT_URL = cleanUrl(url); localStorage.setItem('scriptUrl', APP_CONFIG.SCRIPT_URL); } if (pass) { APP_CONFIG.ADMIN_PASS = pass; localStorage.setItem('adminPass', pass); document.getElementById('newAdminPass').value = ''; } updateAllConnectionUI(); showToast('تم حفظ الإعدادات', 'success'); if (isOnline()) { showLoading('جاري تحديث البيانات...'); loadFromServer().then(hideLoading).catch(hideLoading); } }
     function testConnection() { if (!APP_CONFIG.SCRIPT_URL) { showToast('أدخل الرابط أولاً', 'error'); return; } showLoading('جاري الاختبار...'); serverGet('action=ping').then(function(r) { hideLoading(); if (r.status === 'success') showToast('الاتصال ناجح', 'success'); else showToast('استجابة غير متوقعة', 'error'); }).catch(function(err) { hideLoading(); showToast('فشل: ' + err.message, 'error'); }); }
     function syncFromServer() { if (!isOnline()) { showToast('غير متصل', 'error'); return; } showLoading('جاري السحب...'); loadFromServer().then(function() { hideLoading(); showToast('تم تحديث البيانات', 'success'); }).catch(function(err) { hideLoading(); showToast('فشل: ' + err.message, 'error'); }); }
     function pushToServer() { if (!isOnline()) { showToast('غير متصل', 'error'); return; } showLoading('جاري الرفع...'); serverPost({ action: 'saveCourses', courses: appState.courses }).then(function() { hideLoading(); showToast('تم رفع الدورات', 'success'); return syncFromServer(); }).catch(function(err) { hideLoading(); showToast('فشل: ' + err.message, 'error'); }); }
