@@ -1,0 +1,52 @@
+:root{
+  /* غيّر الألوان لتطابق الشعار */
+  --navy:#0b1f3f;
+  --accent:#e0a82e;
+  --accent-dark:#c8921a;
+  --ink:#0f2038;
+  --muted:#5b6b82;
+  --bg:#f6f8fb;
+  --line:#dde4ee;
+  --danger:#b42318;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+
+.nav{display:flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);font-weight:600}
+.nav img{height:44px;width:auto}
+
+main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:64px 20px}
+.intro{max-width:520px;margin:0 auto;text-align:center}
+.intro h1{font-size:2rem;font-weight:700;margin-bottom:6px}
+.intro p{color:var(--muted);margin-bottom:28px}
+
+.row{display:flex;gap:10px}
+input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);direction:ltr;text-align:right}
+input::placeholder{color:#93a0b4}
+input:focus{outline:3px solid rgba(224,168,46,.35);border-color:var(--accent-dark)}
+button{font:inherit;cursor:pointer}
+#btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 26px;font-weight:600;min-width:140px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+#btn:hover{background:#13335f}
+#btn:disabled{opacity:.7;cursor:wait}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.msg{margin-top:12px;font-size:.93rem;color:var(--danger);background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:9px 12px;text-align:right}
+:focus-visible{outline:3px solid rgba(224,168,46,.6);outline-offset:2px}
+
+.result{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:40px}
+.info{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:28px 22px;text-align:center;align-self:start}
+.ok{color:#0b8f6b;font-weight:600;font-size:.92rem}
+.info h2{font-size:1.3rem;margin:4px 0 2px}
+.course{color:var(--muted);margin-bottom:22px}
+.download{display:block;background:var(--accent);color:#1b1405;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;margin-bottom:10px;transition:background .15s}
+.download:hover{background:var(--accent-dark)}
+.ghost{width:100%;background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:10px;padding:10px}
+.ghost:hover{border-color:var(--muted)}
+.preview{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:520px}
+.preview iframe{width:100%;height:100%;min-height:560px;border:0;display:block}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+
+@media (max-width:820px){.result{grid-template-columns:1fr}}
+@media (max-width:480px){.row{flex-direction:column}#btn{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

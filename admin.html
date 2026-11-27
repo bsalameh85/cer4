@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | أكاديمية اتجاه المستقبل للتدريب</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="nav">
+  <img src="logo.png" alt="شعار الأكاديمية" onerror="this.style.display='none'">
+  <span>لوحة إدارة الشهادات</span>
+  <button id="logout" class="ghost-sm" hidden>تسجيل الخروج</button>
+</header>
+
+<main class="adm">
+  <!-- تسجيل الدخول -->
+  <section id="login" class="card narrow">
+    <h1>دخول المدير</h1>
+    <form id="loginForm">
+      <input id="pw" type="password" class="txt" placeholder="كلمة المرور" aria-label="كلمة المرور" required>
+      <button class="primary" type="submit">دخول</button>
+      <p id="loginMsg" class="msg" hidden></p>
+    </form>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="panel" class="panel" hidden>
+    <form id="addForm" class="card">
+      <h2>إضافة شهادة</h2>
+      <label>اسم المتدرب<input id="aName" class="txt" required></label>
+      <label>رقم الهوية<input id="aId" class="txt ltr" inputmode="numeric" maxlength="20" required></label>
+      <label>الدورة <small>(اختياري)</small><input id="aCourse" class="txt"></label>
+      <label class="drop" id="drop">
+        <input id="aFile" type="file" accept="application/pdf" required>
+        <span id="dropText">اختر ملف الشهادة PDF أو اسحبه هنا</span>
+      </label>
+      <button id="addBtn" class="primary" type="submit">رفع الشهادة</button>
+      <p id="addMsg" class="msg" hidden></p>
+    </form>
+
+    <div class="card">
+      <div class="list-head">
+        <h2>الشهادات المرفوعة <span id="count" class="badge">0</span></h2>
+        <input id="q" class="txt" placeholder="بحث بالاسم أو الهوية" aria-label="بحث">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>الهوية</th><th>الدورة</th><th>التاريخ</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>لا توجد شهادات بعد.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

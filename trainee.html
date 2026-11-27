@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استرجاع الشهادات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root{--bg:#F4F6FA;--card-solid:#FFFFFF;--primary:#0D9B76;--primary-dark:#087A5D;--primary-bg:rgba(13,155,118,0.08);--accent:#D4960A;--accent-dark:#B87D08;--accent-bg:rgba(212,150,10,0.08);--text:#1E293B;--text-secondary:#64748B;--muted:#94A3B8;--border:#E2E8F0;--border-light:#F1F5F9;--danger:#DC2626;--danger-dark:#B91C1C;--danger-bg:rgba(220,38,38,0.06);--success:#059669;--success-bg:rgba(5,150,105,0.08);--shadow-sm:0 1px 3px rgba(0,0,0,0.06);--shadow-md:0 4px 16px rgba(0,0,0,0.06);--shadow-lg:0 10px 40px rgba(0,0,0,0.08);--shadow-xl:0 20px 60px rgba(0,0,0,0.1);--radius:16px}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+        #particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+        .bg-mesh{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;background:radial-gradient(ellipse 600px 400px at 15% 15%,rgba(13,155,118,0.05) 0%,transparent 70%),radial-gradient(ellipse 500px 500px at 85% 80%,rgba(212,150,10,0.04) 0%,transparent 70%)}
+        .screen{display:none;position:relative;z-index:10;min-height:100vh;animation:screenFadeIn 0.4s ease-out}
+        .screen.active{display:flex}
+        @keyframes screenFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+        .card{background:var(--card-solid);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-md);transition:box-shadow 0.3s ease}
+        .card:hover{box-shadow:var(--shadow-lg)}
+        .card-accent{background:var(--card-solid);border:2px solid var(--accent-bg);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+        .btn-primary{background:var(--primary);color:white;padding:12px 28px;border-radius:12px;border:none;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s ease}
+        .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(13,155,118,0.3)}
+        .btn-primary:active{transform:translateY(0)}
+        .btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+        .btn-accent{background:var(--accent);color:white;padding:12px 28px;border-radius:12px;border:none;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s ease}
+        .btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,150,10,0.3)}
+        .btn-outline{background:white;color:var(--text);padding:12px 28px;border-radius:12px;border:1px solid var(--border);font-family:'Tajawal',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:all 0.2s ease}
+        .btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+        .btn-danger{background:var(--danger);color:white;padding:8px 16px;border-radius:10px;border:none;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
+        .btn-danger:hover{background:var(--danger-dark);transform:translateY(-1px)}
+        .btn-sm{padding:8px 18px;font-size:14px;border-radius:10px}
+        .btn-icon{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:white;color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all 0.2s ease;font-size:14px;padding:0}
+        .btn-icon:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+        .btn-icon.danger:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-bg)}
+        .btn-icon.accent:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+        .input-field{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--text);font-family:'Tajawal',sans-serif;font-size:16px;transition:all 0.2s ease;outline:none}
+        .input-field:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-bg)}
+        .input-field::placeholder{color:var(--muted)}
+        .file-drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;cursor:pointer;transition:all 0.2s ease;background:var(--bg)}
+        .file-drop-zone:hover,.file-drop-zone.drag-over{border-color:var(--primary);background:var(--primary-bg)}
+        .file-drop-zone.has-file{border-color:var(--accent);background:var(--accent-bg)}
+        .data-table{width:100%;border-collapse:separate;border-spacing:0}
+        .data-table thead th{background:var(--bg);padding:14px 16px;text-align:right;font-weight:700;font-size:14px;color:var(--primary-dark);border-bottom:2px solid var(--border)}
+        .data-table thead th:first-child{border-radius:0 12px 0 0}
+        .data-table thead th:last-child{border-radius:12px 0 0 0}
+        .data-table tbody tr{transition:background 0.15s ease}
+        .data-table tbody tr:hover{background:var(--primary-bg)}
+        .data-table tbody td{padding:14px 16px;border-bottom:1px solid var(--border-light);font-size:15px}
+        .toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column-reverse;gap:10px;pointer-events:none}
+        .toast{padding:14px 24px;border-radius:12px;font-weight:600;font-size:15px;pointer-events:auto;animation:toastIn 0.3s ease-out;display:flex;align-items:center;gap:10px;min-width:300px;box-shadow:var(--shadow-xl);max-width:500px}
+        .toast.success{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+        .toast.error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
+        .toast.info{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+        .toast.removing{animation:toastOut 0.3s ease-in forwards}
+        @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(20px)}}
+        .spinner{width:20px;height:20px;border:2.5px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block}
+        .spinner-sm{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.7s linear infinite;display:inline-block;vertical-align:middle;margin-left:6px}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .loading-overlay{position:fixed;inset:0;background:rgba(244,246,250,0.85);backdrop-filter:blur(8px);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+        .loading-overlay.active{display:flex}
+        .loading-spinner{width:50px;height:50px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+        .navbar{background:var(--card-solid);border-bottom:1px solid var(--border);padding:0 32px;height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+        .navbar-brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;color:var(--text)}
+        .navbar-brand .logo-img{width:40px;height:40px;object-fit:contain;border-radius:10px}
+        .stat-card{padding:24px;border-radius:var(--radius);background:var(--card-solid);border:1px solid var(--border);transition:all 0.2s ease}
+        .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+        .stat-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+        .stat-number{font-size:32px;font-weight:900;line-height:1;margin-bottom:6px}
+        .stat-label{font-size:14px;color:var(--text-secondary);font-weight:500}
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
+        .modal-overlay.active{display:flex}
+        .modal-content{background:var(--card-solid);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:500px;width:100%;animation:modalIn 0.25s ease-out;box-shadow:var(--shadow-xl);max-height:90vh;overflow-y:auto}
+        .modal-content.wide{max-width:780px}
+        @keyframes modalIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+        .search-wrapper{position:relative}
+        .search-wrapper i{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+        .search-wrapper .input-field{padding-right:45px}
+        @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-8px)}}
+        .float-anim{animation:float 3s ease-in-out infinite}
+        .gold-line-animated{height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:shimmer 2s ease-in-out infinite;margin:20px auto;width:200px;border-radius:2px}
+        @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+        .tab-btn{padding:10px 24px;border-radius:10px;border:none;background:transparent;color:var(--text-secondary);font-family:'Tajawal',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
+        .tab-btn.active{background:var(--primary);color:white}
+        .tab-btn:hover:not(.active){color:var(--text);background:var(--border-light)}
+        .progress-bar-container{width:100%;height:8px;background:var(--border-light);border-radius:4px;overflow:hidden;margin-top:16px;display:none}
+        .progress-bar-container.active{display:block}
+        .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px;transition:width 0.3s ease;width:0%}
+        .connection-banner{padding:12px 20px;border-radius:12px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+        .connection-banner.online{background:var(--success-bg);border:1px solid #A7F3D0;color:#065F46}
+        .connection-banner.offline{background:var(--accent-bg);border:1px solid #FDE68A;color:#92400E}
+        .course-card{background:var(--card-solid);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all 0.25s ease;position:relative;overflow:hidden}
+        .course-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:0 4px 4px 0}
+        .course-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary-bg)}
+        .course-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;background:var(--primary-bg);color:var(--primary-dark)}
+        .cert-result-card{background:var(--card-solid);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow-md)}
+        .cert-result-header{padding:20px 24px;background:linear-gradient(135deg,var(--primary-bg),var(--accent-bg));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+        .cert-result-body{padding:24px;display:flex;justify-content:center}
+        .field-with-btn{display:flex;gap:10px;align-items:stretch}
+        .field-with-btn .input-field{flex:1}
+        .field-with-btn .btn-add-inline{padding:0 18px;border-radius:12px;border:2px dashed var(--border);background:var(--bg);color:var(--primary);font-size:20px;cursor:pointer;transition:all 0.2s ease;display:flex;align-items:center;justify-content:center;min-width:52px}
+        .field-with-btn .btn-add-inline:hover{border-color:var(--primary);background:var(--primary-bg)}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;font-size:14px;color:var(--text-secondary)}
+        .form-group label span.req{color:var(--danger)}
+        .match-status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700}
+        .match-status.matched{background:var(--success-bg);color:#065F46}
+        .match-status.unmatched{background:var(--danger-bg);color:#991B1B}
+        .match-status.manual{background:var(--accent-bg);color:#92400E}
+        .section-divider{display:flex;align-items:center;gap:16px;margin:20px 0;color:var(--muted);font-size:14px;font-weight:600}
+        .section-divider::before,.section-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+        .excel-drop-zone{border:2px dashed var(--border);border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:all 0.2s ease;background:var(--bg)}
+        .excel-drop-zone:hover{border-color:var(--primary);background:var(--primary-bg)}
+        .excel-drop-zone.has-file{border-color:var(--success);background:var(--success-bg)}
+        .bulk-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--border-light);margin-bottom:8px;transition:background 0.15s ease}
+        .bulk-item:hover{background:var(--border-light)}
+        .bulk-item .file-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+        .bulk-item .file-icon.pdf{background:var(--danger-bg);color:var(--danger)}
+        .bulk-item .file-icon.img{background:var(--primary-bg);color:var(--primary)}
+        .bulk-progress-item{padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:13px;display:flex;align-items:center;gap:8px}
+        .bulk-progress-item.done{background:var(--success-bg);color:#065F46}
+        .bulk-progress-item.fail{background:var(--danger-bg);color:#991B1B}
+        .sync-banner{padding:14px 20px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;background:var(--danger-bg);border:1px solid #FECACA;color:#991B1B;flex-wrap:wrap}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+        @media(max-width:768px){.navbar{padding:0 16px}.stat-number{font-size:24px}.data-table{font-size:13px}.data-table thead th,.data-table tbody td{padding:10px 8px}.field-with-btn{flex-direction:column}.field-with-btn .btn-add-inline{min-height:48px}.cert-result-header{flex-direction:column;align-items:flex-start}.modal-content{padding:20px;margin:10px}.bulk-item{flex-wrap:wrap}.sync-banner{font-size:12px}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    <div class="bg-mesh"></div>
+    <div class="loading-overlay" id="loadingOverlay"><div class="loading-spinner"></div><p style="color:var(--text-secondary);font-weight:600;" id="loadingText">جاري التحميل...</p></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <section class="screen active" id="screenTrainee" style="align-items:center;justify-content:center;flex-direction:column;padding:20px;">
+        <div id="traineeSearchForm" style="max-width:520px;width:100%;">
+            <div class="card-accent" style="padding:48px 40px;text-align:center;">
+                <div class="float-anim" style="width:80px;height:80px;margin:0 auto 24px;border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;"><img src="logo.png" alt="الشعار" style="width:100%;height:100%;object-fit:contain;" onerror="this.outerHTML='<i class=&quot;fa-solid fa-award&quot; style=&quot;font-size:48px;color:var(--primary);&quot;></i>'"></div>
+                <h1 style="font-size:26px;font-weight:900;margin-bottom:8px;">استرجاع شهاداتك</h1>
+                <p style="color:var(--text-secondary);font-size:15px;margin-bottom:32px;">أدخل رقم هویتك للحصول على شهاداتك</p>
+                <div class="gold-line-animated"></div>
+                <div style="margin-top:28px;position:relative;"><input type="text" class="input-field" id="traineeIdInput" placeholder="رقم الهوية" style="padding-left:60px;text-align:center;font-size:20px;letter-spacing:2px;" dir="ltr" maxlength="15"><button class="btn-primary" style="position:absolute;left:4px;top:4px;bottom:4px;padding:0 24px;border-radius:10px;" onclick="searchCertificate()"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+            </div>
+        </div>
+        <div id="traineeNotFound" style="display:none;max-width:520px;width:100%;margin-top:24px;"><div class="card" style="padding:40px;text-align:center;"><i class="fa-solid fa-face-frown" style="font-size:50px;color:var(--muted);margin-bottom:16px;display:block;"></i><h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">لم يتم العثور على شهادات</h3><p style="color:var(--text-secondary);font-size:15px;margin-bottom:24px;">تأكد من صحة رقم الهوية</p><button class="btn-outline" onclick="resetTraineeSearch()">إعادة المحاولة</button></div></div>
+        <div id="traineeFound" style="display:none;max-width:800px;width:100%;margin-top:24px;"></div>
+    </section>
+
+    <script>
+    /* ضع هنا رابط النشر (Web App) المنتهي بـ /exec — هو نفسه المستخدم في صفحة المدير */
+    var APP_CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzpWxYmU3ud0cafO0vcbfhs0S0B8JO5BsiGwTLb8JvY7LGLodzjF4a70ZLTSd7ZZjvK/exec' };
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function getFileUrl(c) { if (c.fileUrl) return c.fileUrl; if (c.driveFileId) return 'https://drive.google.com/file/d/' + c.driveFileId + '/view'; return ''; }
+    function cleanUrl(u) { if (!u) return ''; var i = u.indexOf('?'); if (i > -1) u = u.substring(0, i); u = u.replace(/\/dev$/, '/exec').replace(/\/+$/, ''); if (!u.endsWith('/exec')) u += '/exec'; return u; }
+    function serverGet(p) { var u = cleanUrl(APP_CONFIG.SCRIPT_URL) + '?' + p; return new Promise(function(res, rej) { var x = new XMLHttpRequest(); x.open('GET', u, true); x.onload = function() { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error('فشل')); } }; x.onerror = function() { rej(new Error('فشل')); }; x.send(); }); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+    function showToast(msg, type) { var c = document.getElementById('toastContainer'), t = document.createElement('div'); t.className = 'toast ' + (type || 'info'); var ic = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' }; t.innerHTML = '<i class="fa-solid ' + (ic[type] || ic.info) + '"></i><span>' + msg + '</span>'; c.appendChild(t); setTimeout(function() { t.classList.add('removing'); setTimeout(function() { if (t.parentNode) t.parentNode.removeChild(t); }, 300); }, 3500); }
+    function showLoading(t) { document.getElementById('loadingText').textContent = t || 'جاري التحميل...'; document.getElementById('loadingOverlay').classList.add('active'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active'); }
+    function initParticles() { var cv = document.getElementById('particles-canvas'), cx = cv.getContext('2d'), ps = []; function rs() { cv.width = innerWidth; cv.height = innerHeight; } rs(); addEventListener('resize', rs); for (var i = 0; i < 35; i++) ps.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, s: Math.random() * 2 + 0.5, sx: (Math.random() - 0.5) * 0.25, sy: (Math.random() - 0.5) * 0.25, col: Math.random() > 0.6 ? 'rgba(13,155,118,' + (Math.random() * 0.15 + 0.05) + ')' : 'rgba(212,150,10,' + (Math.random() * 0.12 + 0.04) + ')' }); (function dr() { cx.clearRect(0, 0, cv.width, cv.height); ps.forEach(function(p) { p.x += p.sx; p.y += p.sy; if (p.x < 0) p.x = cv.width; if (p.x > cv.width) p.x = 0; if (p.y < 0) p.y = cv.height; if (p.y > cv.height) p.y = 0; cx.beginPath(); cx.arc(p.x, p.y, Math.max(0.5, p.s), 0, Math.PI * 2); cx.fillStyle = p.col; cx.fill(); }); for (var i = 0; i < ps.length; i++) for (var j = i + 1; j < ps.length; j++) { var dx = ps[i].x - ps[j].x, dy = ps[i].y - ps[j].y, d = Math.sqrt(dx * dx + dy * dy); if (d < 100) { cx.beginPath(); cx.moveTo(ps[i].x, ps[i].y); cx.lineTo(ps[j].x, ps[j].y); cx.strokeStyle = 'rgba(13,155,118,' + (0.04 * (1 - d / 100)) + ')'; cx.lineWidth = 0.5; cx.stroke(); } } requestAnimationFrame(dr); })(); }
+
+    function searchCertificate() {
+        var id = document.getElementById('traineeIdInput').value.trim();
+        if (!id) { showToast('أدخل رقم الهوية', 'error'); return; }
+        if (!APP_CONFIG.SCRIPT_URL) { showToast('الصفحة غير مهيأة بعد', 'error'); return; }
+        showLoading('جاري البحث...');
+        serverGet('action=getCertificate&id=' + encodeURIComponent(id)).then(function(res) {
+            hideLoading();
+            if (res.status === 'success' && res.certificates && res.certificates.length) displayTraineeResults(res.certificates); else showNotFound();
+        }).catch(function() { hideLoading(); showToast('تعذر الاتصال، حاول لاحقًا', 'error'); });
+    }
+    function displayTraineeResults(certs) {
+        document.getElementById('traineeSearchForm').style.display = 'none'; document.getElementById('traineeNotFound').style.display = 'none';
+        var container = document.getElementById('traineeFound'); container.style.display = 'block';
+        container.innerHTML = certs.map(function(ct) {
+            var url = getFileUrl(ct), pdf = ct.fileType === 'application/pdf';
+            var previewUrl = url ? (pdf ? url.replace('/view', '/preview') : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(ct.driveFileId || '') + '&sz=w1600') : '';
+            var header = '<div class="cert-result-header"><div><h3 style="font-size:18px;font-weight:800;">' + esc(ct.traineeName) + '</h3><p style="font-size:14px;color:var(--text-secondary);margin-top:4px;">' + esc(ct.courseName) + ' — ' + esc(ct.date) + '</p></div>' +
+                (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" class="btn-primary btn-sm" style="text-decoration:none;"><i class="fa-solid fa-download" style="margin-left:6px;"></i> تحميل</a>' : '') + '</div>';
+            var body = previewUrl
+                ? '<div class="cert-result-body">' + (pdf ? '<iframe src="' + esc(previewUrl) + '" style="width:100%;height:500px;border:none;border-radius:8px;"></iframe>' : '<img src="' + esc(previewUrl) + '" style="max-width:100%;max-height:500px;border-radius:8px;" alt="الشهادة">') + '</div>'
+                : '<div class="cert-result-body" style="padding:40px;color:var(--muted);font-size:15px;">الملف غير متاح للمعاينة</div>';
+            return '<div class="cert-result-card">' + header + body + '</div>';
+        }).join('');
+    }
+    function showNotFound() { document.getElementById('traineeSearchForm').style.display = 'none'; document.getElementById('traineeNotFound').style.display = 'block'; }
+    function resetTraineeSearch() { document.getElementById('traineeSearchForm').style.display = 'block'; document.getElementById('traineeNotFound').style.display = 'none'; document.getElementById('traineeFound').style.display = 'none'; document.getElementById('traineeIdInput').value = ''; }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initParticles();
+        document.getElementById('traineeIdInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') searchCertificate(); });
+        document.getElementById('traineeIdInput').focus();
+    });
+    </script>
+</body>
+</html>
